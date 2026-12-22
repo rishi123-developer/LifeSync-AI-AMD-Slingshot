@@ -1,0 +1,41 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify recommendation rules
+        run: |
+          python3 - <<'PY'
+          import unittest
+          from app import AMD_Ryzen_AI_Engine, get_recommendations
+
+          class Recommendations(unittest.TestCase):
+              def test_interests(self):
+                  engine = AMD_Ryzen_AI_Engine()
+                  for interests, expected in [
+                      ([], []), (["Cricket"], []), (["Tech"], ["Event"]),
+                      (["Sci-Fi"], ["Movie"]), (["Tech", "Sci-Fi"], ["Movie", "Event"])
+                  ]:
+                      with self.subTest(interests=interests):
+                          rows = engine.run_inference({"interests": interests})["recommendations"]
+                          self.assertCountEqual([r["type"] for r in rows], expected)
+
+              def test_demo(self):
+                  self.assertEqual(len(get_recommendations("demo")["recommendations"]), 2)
+
+          unittest.main(verbosity=2)
+          PY
