@@ -1,38 +1,30 @@
-# LifeSync AI - Intelligent Lifestyle Recommendation System 🚀
+# LifeSync AI
 
-### Powered by AMD Ryzen™ AI & AMD ROCm™
+A recommendation prototype for AMD Slingshot 2026. The idea is to bring movies, events, fashion and travel into one dashboard. The current Python demo covers movies and events.
 
-**LifeSync AI** is a unified, privacy-first recommendation engine designed to solve decision fatigue. Unlike fragmented apps, it aggregates movies, events, fashion, and travel into a single dashboard, using local edge computing to process user preferences securely.
+## Run the demo
 
----
+From the repository root with Python 3 installed, run
 
-## 🎯 Problem Statement
-Users today suffer from "App Fatigue," switching between 5-7 apps just to plan a weekend. Existing solutions lack cross-context intelligence (e.g., suggesting a raincoat when you book a monsoon trek). LifeSync AI solves this with a unified knowledge graph.
+```sh
+python app.py
+```
 
-## 🛠️ Technology Stack
+The script uses only the Python standard library. You can skip `requirements.txt` for this demo. The [HTML interface](index.html) and [stylesheet](style.css) are separate from the command-line example.
 
-* **Frontend:** HTML5, CSS3 (Glassmorphism UI), JavaScript
-* **Backend:** PHP / Python (Flask)
-* **Database:** MySQL
-* **AI Acceleration (Core Innovation):**
-    * **AMD Ryzen™ AI:** Utilizing the NPU for client-side inference to ensure zero-latency recommendations without cloud dependency.
-    * **AMD ROCm™:** Used for optimizing the machine learning model training pipeline on AMD GPUs.
+## How the recommendations work
 
-## ⚡ AMD Integration Strategy
+[app.py](app.py) reads a sample profile from Vadodara and checks its interests against two rules.
 
-This project is built with the **AMD "Edge-First" architecture**:
-1.  **Privacy:** User behavioral data is processed locally on the device using the Ryzen AI NPU.
-2.  **Performance:** Heavy ML tasks are offloaded to the AMD hardware, keeping the UI smooth.
-3.  **Optimization:** Future iterations will implement deeper ROCm libraries for real-time collaborative filtering.
+| Interest | Example result |
+| --- | --- |
+| Sci-Fi | Project Hail Mary |
+| Tech | AMD AI Hackathon in Vadodara |
 
-## 🚀 Key Features
-* ✅ **Unified Dashboard:** Movies, Travel, Fashion in one place.
-* ✅ **Context Aware:** Suggests products based on your event bookings.
-* ✅ **Zero Latency:** Fast local processing.
+Remove `Tech` from the sample interests and run the script again. The movie remains and the event disappears.
 
-## 🔮 Future Roadmap
-* Integration of **AMD Vitis™ AI** for vision-based fashion recommendations.
-* Voice command support using local NLP models.
+## Hardware and measurement
 
----
-*Submitted for AMD Slingshot Hackathon 2026*
+The script simulates AMD Ryzen AI. It prints a hardware label without detecting an NPU. The 99% movie match is a fixed example, and the timer measures Python code. Neither value is a model benchmark.
+
+Future work includes connecting the interface to the recommendation engine, testing a trained model on AMD hardware and measuring latency against a CPU baseline.
